@@ -1,0 +1,400 @@
+{
+  "dukkah-dip": {
+    "title": {
+      "en": "Sinai Dukkah & Olive Oil Dip",
+      "ar": "دقة سيناء مع زيت الزيتون"
+    },
+    "summary": {
+      "en": "The Bedouin welcome: warm bread, toasted spices and a pool of green-gold oil.",
+      "ar": "ترحيب البدو: خبز دافئ وتوابل محمصة وبركة من الزيت الذهبي الأخضر."
+    },
+    "minutes": 15,
+    "servings": 4,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "en": "½ cup Areesh Extra Virgin olive oil",
+        "ar": "½ كوب زيت العريش البكر الممتاز"
+      },
+      {
+        "en": "3 tbsp sesame seeds",
+        "ar": "٣ ملاعق كبيرة سمسم"
+      },
+      {
+        "en": "2 tbsp coriander seeds",
+        "ar": "٢ ملعقة كبيرة كزبرة حب"
+      },
+      {
+        "en": "1 tbsp cumin seeds",
+        "ar": "١ ملعقة كبيرة كمون حب"
+      },
+      {
+        "en": "¼ cup hazelnuts or peanuts",
+        "ar": "¼ كوب بندق أو فول سوداني"
+      },
+      {
+        "en": "Sea salt and black pepper",
+        "ar": "ملح بحري وفلفل أسود"
+      },
+      {
+        "en": "Warm baladi bread",
+        "ar": "عيش بلدي دافئ"
+      }
+    ],
+    "steps": [
+      {
+        "en": "Toast the nuts in a dry pan until golden, then set aside.",
+        "ar": "حمّص المكسرات في مقلاة جافة حتى تذهب ثم ارفعها."
+      },
+      {
+        "en": "Toast sesame, coriander and cumin for 1–2 minutes until fragrant.",
+        "ar": "حمّص السمسم والكزبرة والكمون دقيقة أو اثنتين حتى تفوح الرائحة."
+      },
+      {
+        "en": "Crush everything coarsely with salt and pepper in a mortar.",
+        "ar": "اهرس الكل بخشونة مع الملح والفلفل في الهون."
+      },
+      {
+        "en": "Pour the olive oil into a shallow bowl. Dip bread in oil, then in dukkah.",
+        "ar": "صب الزيت في طبق واسع. اغمس الخبز في الزيت ثم في الدقة."
+      }
+    ],
+    "tip": {
+      "en": "Never heat the oil here — served raw, Areesh Extra Virgin keeps its fresh grassy aroma and all its polyphenols.",
+      "ar": "لا تسخّن الزيت هنا — زيت العريش البكر نيئًا يحتفظ برائحته العشبية الطازجة وكل البوليفينول."
+    },
+    "productId": "areesh-evoo-500",
+    "colors": [
+      4287392315,
+      4291404327
+    ],
+    "sortOrder": 1
+  },
+  "lemon-sea-bass": {
+    "title": {
+      "en": "Al-Arish Grilled Sea Bass",
+      "ar": "قاروص مشوي على طريقة العريش"
+    },
+    "summary": {
+      "en": "Fresh Mediterranean fish, charred and finished with lemon olive oil.",
+      "ar": "سمك متوسطي طازج، مشوي ومُنهى بزيت الزيتون بالليمون."
+    },
+    "minutes": 30,
+    "servings": 2,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "en": "2 whole sea bass, cleaned",
+        "ar": "٢ سمكة قاروص كاملة منظفة"
+      },
+      {
+        "en": "4 tbsp Areesh Lemon olive oil",
+        "ar": "٤ ملاعق كبيرة زيت العريش بالليمون"
+      },
+      {
+        "en": "4 garlic cloves, crushed",
+        "ar": "٤ فصوص ثوم مهروسة"
+      },
+      {
+        "en": "1 tsp cumin, 1 tsp paprika",
+        "ar": "١ ملعقة صغيرة كمون، ١ ملعقة صغيرة بابريكا"
+      },
+      {
+        "en": "Fresh parsley and lemon slices",
+        "ar": "بقدونس طازج وشرائح ليمون"
+      },
+      {
+        "en": "Salt to taste",
+        "ar": "ملح حسب الرغبة"
+      }
+    ],
+    "steps": [
+      {
+        "en": "Score the fish on both sides and rub with salt, garlic and spices.",
+        "ar": "شرّح السمك من الجانبين وادهنه بالملح والثوم والتوابل."
+      },
+      {
+        "en": "Stuff with parsley and lemon slices; brush with 2 tbsp of the oil.",
+        "ar": "احشه بالبقدونس وشرائح الليمون وادهنه بملعقتين من الزيت."
+      },
+      {
+        "en": "Grill 6–8 minutes per side until the skin is crisp.",
+        "ar": "اشوه ٦–٨ دقائق لكل جانب حتى يصبح الجلد مقرمشًا."
+      },
+      {
+        "en": "Drizzle the remaining lemon oil over the hot fish and serve.",
+        "ar": "رش باقي زيت الليمون على السمك الساخن وقدّمه."
+      }
+    ],
+    "tip": {
+      "en": "Areesh Lemon oil is co-pressed with whole Sinai lemons, so it brings brightness without the bitterness of bottled juice.",
+      "ar": "زيت العريش بالليمون معصور مع ليمون سيناء الكامل، فيمنح انتعاشًا بدون مرارة العصير المعلّب."
+    },
+    "productId": "areesh-lemon-250",
+    "colors": [
+      4281233294,
+      4292396099
+    ],
+    "sortOrder": 2
+  },
+  "ful-medames": {
+    "title": {
+      "en": "Ful Medames with Early Harvest Oil",
+      "ar": "فول مدمس بزيت الحصاد المبكر"
+    },
+    "summary": {
+      "en": "Egypt's favourite breakfast, upgraded with a peppery green finish.",
+      "ar": "فطور مصر المفضل، بلمسة خضراء فلفلية مميزة."
+    },
+    "minutes": 15,
+    "servings": 3,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "en": "2 cups cooked fava beans",
+        "ar": "٢ كوب فول مدمس مطبوخ"
+      },
+      {
+        "en": "3 tbsp Areesh Early Harvest oil",
+        "ar": "٣ ملاعق كبيرة زيت العريش حصاد مبكر"
+      },
+      {
+        "en": "1 lemon, juiced",
+        "ar": "عصير ليمونة"
+      },
+      {
+        "en": "1 garlic clove, crushed",
+        "ar": "فص ثوم مهروس"
+      },
+      {
+        "en": "1 tsp cumin, salt",
+        "ar": "١ ملعقة صغيرة كمون، ملح"
+      },
+      {
+        "en": "Chopped tomato, parsley, chilli",
+        "ar": "طماطم مقطعة، بقدونس، شطة"
+      }
+    ],
+    "steps": [
+      {
+        "en": "Warm the beans with a splash of their liquid and mash lightly.",
+        "ar": "سخّن الفول مع قليل من مائه واهرسه هرسًا خفيفًا."
+      },
+      {
+        "en": "Stir in garlic, cumin, lemon juice and salt.",
+        "ar": "أضف الثوم والكمون وعصير الليمون والملح وقلّب."
+      },
+      {
+        "en": "Top with tomato, parsley and chilli.",
+        "ar": "زيّنه بالطماطم والبقدونس والشطة."
+      },
+      {
+        "en": "Finish with a generous swirl of Early Harvest oil just before serving.",
+        "ar": "أنهِه بدوامة سخية من زيت الحصاد المبكر قبل التقديم مباشرة."
+      }
+    ],
+    "tip": {
+      "en": "The bold pepper of early-harvest oil is the sign of high polyphenols — it turns a humble plate into something special.",
+      "ar": "اللسعة الفلفلية في زيت الحصاد المبكر علامة على ارتفاع البوليفينول — وتحوّل الطبق البسيط إلى شيء مميز."
+    },
+    "productId": "areesh-early-harvest-250",
+    "colors": [
+      4285501226,
+      4290074159
+    ],
+    "sortOrder": 3
+  },
+  "fattoush": {
+    "title": {
+      "en": "Crunchy Fattoush Salad",
+      "ar": "سلطة فتوش مقرمشة"
+    },
+    "summary": {
+      "en": "Crisp vegetables, toasted bread and a tangy sumac olive-oil dressing.",
+      "ar": "خضار مقرمش وخبز محمص وصوص زيت الزيتون بالسماق."
+    },
+    "minutes": 20,
+    "servings": 4,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "en": "2 baladi breads, cut and toasted",
+        "ar": "٢ رغيف عيش بلدي مقطع ومحمص"
+      },
+      {
+        "en": "Cucumber, tomato, radish, lettuce",
+        "ar": "خيار، طماطم، فجل، خس"
+      },
+      {
+        "en": "Fresh mint and parsley",
+        "ar": "نعناع وبقدونس طازج"
+      },
+      {
+        "en": "5 tbsp Areesh Extra Virgin oil",
+        "ar": "٥ ملاعق كبيرة زيت العريش البكر"
+      },
+      {
+        "en": "2 tbsp lemon juice, 1 tbsp pomegranate molasses",
+        "ar": "٢ ملعقة عصير ليمون، ١ ملعقة دبس رمان"
+      },
+      {
+        "en": "1 tbsp sumac, salt",
+        "ar": "١ ملعقة كبيرة سماق، ملح"
+      }
+    ],
+    "steps": [
+      {
+        "en": "Toss the bread pieces in 1 tbsp oil and bake until crisp.",
+        "ar": "قلّب الخبز مع ملعقة زيت واخبزه حتى يقرمش."
+      },
+      {
+        "en": "Chop all vegetables and herbs into a large bowl.",
+        "ar": "قطّع الخضار والأعشاب في وعاء كبير."
+      },
+      {
+        "en": "Whisk the remaining oil with lemon, molasses, sumac and salt.",
+        "ar": "اخفق باقي الزيت مع الليمون ودبس الرمان والسماق والملح."
+      },
+      {
+        "en": "Dress the salad and add the bread right before serving.",
+        "ar": "أضف الصوص للسلطة والخبز قبل التقديم مباشرة."
+      }
+    ],
+    "tip": {
+      "en": "A good dressing is 70% oil — so the oil is the flavour. Areesh Extra Virgin gives a fruity base that balances the sour sumac.",
+      "ar": "الصوص الجيد ٧٠٪ منه زيت — أي أن الزيت هو النكهة. زيت العريش البكر يمنح قاعدة فاكهية توازن حموضة السماق."
+    },
+    "productId": "areesh-evoo-500",
+    "colors": [
+      4282289729,
+      4290074159
+    ],
+    "sortOrder": 4
+  },
+  "olive-oil-orange-cake": {
+    "title": {
+      "en": "Olive Oil & Orange Cake",
+      "ar": "كيكة زيت الزيتون والبرتقال"
+    },
+    "summary": {
+      "en": "Moist, fragrant and dairy-light — olive oil makes the best cakes.",
+      "ar": "طرية وعطرة وخفيفة — زيت الزيتون يصنع أفضل الكيك."
+    },
+    "minutes": 55,
+    "servings": 8,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "en": "¾ cup Areesh Extra Virgin oil",
+        "ar": "¾ كوب زيت العريش البكر الممتاز"
+      },
+      {
+        "en": "3 eggs, 1 cup sugar",
+        "ar": "٣ بيضات، ١ كوب سكر"
+      },
+      {
+        "en": "Zest and juice of 2 oranges",
+        "ar": "قشر وعصير ٢ برتقالة"
+      },
+      {
+        "en": "2 cups flour, 2 tsp baking powder",
+        "ar": "٢ كوب دقيق، ٢ ملعقة صغيرة بيكنج بودر"
+      },
+      {
+        "en": "½ cup yoghurt, pinch of salt",
+        "ar": "½ كوب زبادي، رشة ملح"
+      }
+    ],
+    "steps": [
+      {
+        "en": "Heat the oven to 180°C and line a 23 cm tin.",
+        "ar": "سخّن الفرن على ١٨٠ درجة وجهّز قالب ٢٣ سم."
+      },
+      {
+        "en": "Whisk eggs and sugar until pale, then stream in the oil.",
+        "ar": "اخفق البيض والسكر حتى يفتح لونه ثم أضف الزيت تدريجيًا."
+      },
+      {
+        "en": "Add zest, juice and yoghurt; fold in flour, baking powder and salt.",
+        "ar": "أضف القشر والعصير والزبادي ثم قلّب الدقيق والبيكنج بودر والملح."
+      },
+      {
+        "en": "Bake 40–45 minutes. Brush with a little oil and orange juice while warm.",
+        "ar": "اخبزها ٤٠–٤٥ دقيقة. ادهنها بقليل من الزيت وعصير البرتقال وهي دافئة."
+      }
+    ],
+    "tip": {
+      "en": "Olive oil keeps cakes moist for days. Our extra virgin's fruity notes pair beautifully with citrus.",
+      "ar": "زيت الزيتون يحافظ على طراوة الكيك لأيام. ونكهات زيتنا الفاكهية تتناغم رائعًا مع الحمضيات."
+    },
+    "productId": "areesh-evoo-1000",
+    "colors": [
+      4292905518,
+      4291404327
+    ],
+    "sortOrder": 5
+  },
+  "hummus": {
+    "title": {
+      "en": "Silky Hummus, Areesh Style",
+      "ar": "حمص ناعم على طريقة العريش"
+    },
+    "summary": {
+      "en": "Creamy chickpeas crowned with a golden pool of olive oil.",
+      "ar": "حمص كريمي يتوجه زيت زيتون ذهبي."
+    },
+    "minutes": 20,
+    "servings": 4,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "en": "2 cups cooked chickpeas, warm",
+        "ar": "٢ كوب حمص مسلوق دافئ"
+      },
+      {
+        "en": "⅓ cup tahini",
+        "ar": "⅓ كوب طحينة"
+      },
+      {
+        "en": "1 lemon, 1 garlic clove",
+        "ar": "ليمونة، فص ثوم"
+      },
+      {
+        "en": "Ice-cold water, salt, cumin",
+        "ar": "ماء مثلج، ملح، كمون"
+      },
+      {
+        "en": "4 tbsp Areesh Early Harvest oil",
+        "ar": "٤ ملاعق كبيرة زيت حصاد مبكر"
+      }
+    ],
+    "steps": [
+      {
+        "en": "Blend tahini, lemon, garlic and salt until thick.",
+        "ar": "اخلط الطحينة والليمون والثوم والملح حتى تتماسك."
+      },
+      {
+        "en": "Add the warm chickpeas and blend, adding ice water until silky.",
+        "ar": "أضف الحمص الدافئ واخلط مع إضافة الماء المثلج حتى يصبح ناعمًا."
+      },
+      {
+        "en": "Spread in a plate, make a well and fill it with the oil.",
+        "ar": "افرده في طبق واصنع تجويفًا واملأه بالزيت."
+      },
+      {
+        "en": "Dust with cumin or paprika and serve with bread.",
+        "ar": "رش الكمون أو البابريكا وقدمه مع الخبز."
+      }
+    ],
+    "tip": {
+      "en": "Hummus is only as good as the oil on top — Areesh Early Harvest's peppery kick cuts through the creamy tahini.",
+      "ar": "جودة الحمص من جودة الزيت فوقه — ولسعة زيت الحصاد المبكر توازن قوام الطحينة الكريمي."
+    },
+    "productId": "areesh-early-harvest-250",
+    "colors": [
+      4292458366,
+      4285501226
+    ],
+    "sortOrder": 6
+  }
+}

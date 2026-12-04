@@ -1,0 +1,203 @@
+{
+  "areesh-evoo-500": {
+    "name": {
+      "en": "Areesh Extra Virgin",
+      "ar": "زيت العريش البكر الممتاز"
+    },
+    "shortDescription": {
+      "en": "Our signature first cold press from Sinai olives.",
+      "ar": "عصرتنا الأولى على البارد من زيتون سيناء."
+    },
+    "description": {
+      "en": "Pressed within six hours of harvest from olives grown in the sandy soils of Al-Arish. Low acidity, rich in polyphenols and bursting with fresh green flavour — the everyday bottle for salads, dips and finishing.",
+      "ar": "يُعصر خلال ست ساعات من القطف من زيتون مزروع في تربة العريش الرملية. حموضة منخفضة وغني بالبوليفينول ونكهة خضراء طازجة — زجاجة كل يوم للسلطات والغموس واللمسة الأخيرة."
+    },
+    "tastingNotes": {
+      "en": "Green apple, fresh-cut grass, a gentle peppery finish.",
+      "ar": "تفاح أخضر، عشب طازج، ونهاية خفيفة فلفلية."
+    },
+    "highlights": [
+      {
+        "en": "Acidity below 0.4%",
+        "ar": "حموضة أقل من ٠٫٤٪"
+      },
+      {
+        "en": "First cold press",
+        "ar": "عصرة أولى على البارد"
+      },
+      {
+        "en": "Single-origin Al-Arish",
+        "ar": "مصدر واحد: العريش"
+      }
+    ],
+    "category": {
+      "en": "Extra virgin",
+      "ar": "بكر ممتاز"
+    },
+    "categoryId": "extra-virgin",
+    "price": 420.0,
+    "volumeMl": 500,
+    "accentColor": 4288324410,
+    "inStock": true,
+    "featured": true,
+    "sortOrder": 1
+  },
+  "areesh-evoo-1000": {
+    "name": {
+      "en": "Areesh Extra Virgin — Family",
+      "ar": "زيت العريش البكر الممتاز — عائلي"
+    },
+    "shortDescription": {
+      "en": "The same signature oil in a generous family size.",
+      "ar": "نفس الزيت المميز بحجم عائلي."
+    },
+    "description": {
+      "en": "Our best-selling extra virgin olive oil in a one-litre bottle for kitchens that cook with olive oil every day.",
+      "ar": "زيتنا البكر الممتاز الأكثر مبيعًا في زجاجة لتر للمطابخ التي تطبخ بزيت الزيتون كل يوم."
+    },
+    "tastingNotes": {
+      "en": "Green apple, fresh-cut grass, a gentle peppery finish.",
+      "ar": "تفاح أخضر، عشب طازج، ونهاية خفيفة فلفلية."
+    },
+    "highlights": [
+      {
+        "en": "Best value per litre",
+        "ar": "أفضل قيمة للتر"
+      },
+      {
+        "en": "Dark glass protects freshness",
+        "ar": "زجاج داكن يحافظ على النضارة"
+      }
+    ],
+    "category": {
+      "en": "Extra virgin",
+      "ar": "بكر ممتاز"
+    },
+    "categoryId": "extra-virgin",
+    "price": 790.0,
+    "compareAtPrice": 840.0,
+    "volumeMl": 1000,
+    "accentColor": 4287404590,
+    "inStock": true,
+    "featured": true,
+    "sortOrder": 2
+  },
+  "areesh-early-harvest-250": {
+    "name": {
+      "en": "Early Harvest Reserve",
+      "ar": "حصاد مبكر — إصدار خاص"
+    },
+    "shortDescription": {
+      "en": "Green olives picked in October. Intense and peppery.",
+      "ar": "زيتون أخضر يُقطف في أكتوبر. نكهة قوية وفلفلية."
+    },
+    "description": {
+      "en": "A limited reserve from the very first days of harvest, when olives are still green and polyphenols are at their peak. A drizzle transforms bread, soups and grilled vegetables.",
+      "ar": "إصدار محدود من أول أيام الحصاد، حين يكون الزيتون أخضر والبوليفينول في ذروته. رشة منه تحوّل الخبز والشوربة والخضار المشوية."
+    },
+    "tastingNotes": {
+      "en": "Artichoke, green tomato leaf, bold pepper kick.",
+      "ar": "خرشوف، ورق طماطم أخضر، ولسعة فلفل جريئة."
+    },
+    "highlights": [
+      {
+        "en": "Highest polyphenol content",
+        "ar": "أعلى نسبة بوليفينول"
+      },
+      {
+        "en": "Limited batch",
+        "ar": "كمية محدودة"
+      }
+    ],
+    "category": {
+      "en": "Extra virgin",
+      "ar": "بكر ممتاز"
+    },
+    "categoryId": "extra-virgin",
+    "price": 360.0,
+    "volumeMl": 250,
+    "accentColor": 4285501226,
+    "inStock": true,
+    "featured": true,
+    "sortOrder": 3
+  },
+  "areesh-lemon-250": {
+    "name": {
+      "en": "Lemon Infused Olive Oil",
+      "ar": "زيت زيتون بالليمون"
+    },
+    "shortDescription": {
+      "en": "Extra virgin oil pressed with fresh Sinai lemons.",
+      "ar": "زيت بكر ممتاز معصور مع ليمون سيناء الطازج."
+    },
+    "description": {
+      "en": "Whole lemons are crushed together with our olives for a bright, natural citrus aroma — perfect over fish, salads and grilled chicken.",
+      "ar": "يُهرس الليمون كاملًا مع الزيتون ليمنح رائحة حمضية طبيعية منعشة — مثالي مع السمك والسلطات والدجاج المشوي."
+    },
+    "tastingNotes": {
+      "en": "Zesty lemon, mellow and smooth.",
+      "ar": "ليمون منعش، ناعم ومتوازن."
+    },
+    "highlights": [
+      {
+        "en": "No artificial flavours",
+        "ar": "بدون نكهات صناعية"
+      },
+      {
+        "en": "Co-pressed, not mixed",
+        "ar": "معصور معًا وليس مخلوطًا"
+      }
+    ],
+    "category": {
+      "en": "Infused",
+      "ar": "منكّه"
+    },
+    "categoryId": "infused",
+    "price": 290.0,
+    "volumeMl": 250,
+    "accentColor": 4292396099,
+    "inStock": true,
+    "featured": false,
+    "sortOrder": 4
+  },
+  "areesh-gift-box": {
+    "name": {
+      "en": "Sinai Gift Box",
+      "ar": "صندوق هدايا سيناء"
+    },
+    "shortDescription": {
+      "en": "Three 250 ml bottles in a handcrafted box.",
+      "ar": "ثلاث زجاجات ٢٥٠ مل في صندوق مصنوع يدويًا."
+    },
+    "description": {
+      "en": "Extra Virgin, Early Harvest and Lemon — the perfect taste of Al-Arish for someone you love, wrapped with a Bedouin-embroidered ribbon.",
+      "ar": "البكر الممتاز والحصاد المبكر والليمون — طعم العريش لمن تحب، مغلف بشريط مطرّز بتطريز سيناوي."
+    },
+    "tastingNotes": {
+      "en": "A tasting journey in three bottles.",
+      "ar": "رحلة تذوق في ثلاث زجاجات."
+    },
+    "highlights": [
+      {
+        "en": "Ready to gift",
+        "ar": "جاهز للإهداء"
+      },
+      {
+        "en": "Handmade Sinai embroidery",
+        "ar": "تطريز سيناوي يدوي"
+      }
+    ],
+    "category": {
+      "en": "Gift sets",
+      "ar": "هدايا"
+    },
+    "categoryId": "gifts",
+    "price": 950.0,
+    "compareAtPrice": 1040.0,
+    "volumeMl": 750,
+    "accentColor": 4291404327,
+    "inStock": true,
+    "featured": true,
+    "sortOrder": 5
+  }
+}

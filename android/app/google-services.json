@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "659050284997",
+    "project_id": "the-olive-oil-aressh",
+    "storage_bucket": "the-olive-oil-aressh.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:659050284997:android:9ee220ee14b09ea49f6dac",
+        "android_client_info": {
+          "package_name": "com.areesh.areesh_olive"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCIzN1RAigyqO2Hvv7pDNU6YaWV75NF0PM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

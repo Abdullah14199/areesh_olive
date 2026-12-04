@@ -1,0 +1,4 @@
+Test customer used for local end-to-end testing (delete it from Firebase Auth before launch).
+Name: Test Customer
+Email: test.customer.areesh+e2e1@example.com
+Password: OliveTest#2026
