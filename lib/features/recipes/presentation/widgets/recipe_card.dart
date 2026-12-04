@@ -75,12 +75,13 @@ class _RecipeCardState extends State<RecipeCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(flex: 5, child: Hero(tag: 'recipe-${r.id}', child: RecipeArt(recipe: r))),
-                Expanded(
-                  flex: 4,
-                  child: Padding(
+                // Artwork absorbs whatever height is left; the text below always
+                // gets its natural height, so it can never overflow the card.
+                Expanded(child: Hero(tag: 'recipe-${r.id}', child: RecipeArt(recipe: r))),
+                Padding(
                     padding: const EdgeInsets.all(12),
                     child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(r.title.of(context),
@@ -88,10 +89,9 @@ class _RecipeCardState extends State<RecipeCard> {
                             overflow: TextOverflow.ellipsis,
                             style: t.titleSmall?.copyWith(fontWeight: FontWeight.w800, height: 1.25)),
                         const SizedBox(height: 4),
-                        Expanded(
-                          child: Text(r.summary.of(context),
-                              maxLines: 2, overflow: TextOverflow.ellipsis, style: t.bodySmall),
-                        ),
+                        Text(r.summary.of(context),
+                            maxLines: 2, overflow: TextOverflow.ellipsis, style: t.bodySmall),
+                        const SizedBox(height: 8),
                         Wrap(spacing: 6, runSpacing: 4, children: [
                           InfoPill(icon: Icons.schedule_rounded, label: context.l10n.minutes(r.minutes)),
                           InfoPill(
@@ -102,7 +102,6 @@ class _RecipeCardState extends State<RecipeCard> {
                         ]),
                       ],
                     ),
-                  ),
                 ),
               ],
             ),

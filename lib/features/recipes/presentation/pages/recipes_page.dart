@@ -32,11 +32,13 @@ class RecipesPage extends StatelessWidget {
               SliverResponsive(
                 sliver: SliverGrid.builder(
                   itemCount: state.recipes.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: context.gridColumns(minTileWidth: 280).clamp(1, 4),
+                  // Tiles are at least 280px wide (1 column on phones) and have a
+                  // fixed height: ~180px artwork + text that grows with font size.
+                  gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 360,
                     mainAxisSpacing: 16,
                     crossAxisSpacing: 16,
-                    childAspectRatio: context.isCompact ? .74 : .82,
+                    mainAxisExtent: 180 + MediaQuery.textScalerOf(context).scale(140),
                   ),
                   itemBuilder: (_, i) => RecipeCard(recipe: state.recipes[i]).reveal(index: i),
                 ),
