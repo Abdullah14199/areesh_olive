@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "http-server@14.1.1", "build/web", "-p", "8085", "-c-1", "--proxy", "http://localhost:8085?"],
+      "port": 8085
+    }
+  ]
+}

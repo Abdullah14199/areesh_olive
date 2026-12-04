@@ -12,6 +12,7 @@ import '../error/failures.dart';
 import '../theme/app_colors.dart';
 import '../utils/responsive.dart';
 import 'bottle_art.dart';
+import 'brand_mark.dart';
 
 extension L10nX on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
@@ -88,12 +89,7 @@ class BrandLogo extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          width: 38,
-          height: 38,
-          decoration: const BoxDecoration(gradient: AppColors.oliveGradient, shape: BoxShape.circle),
-          child: const Icon(Icons.eco_rounded, color: AppColors.goldLight, size: 22),
-        ),
+        const BrandMark(size: 40),
         if (!compact) ...[
           const SizedBox(width: 10),
           Text(

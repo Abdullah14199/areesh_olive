@@ -1,4 +1,4 @@
-﻿name: areesh_olive
+name: areesh_olive
 description: "Areesh Olive Oil store"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -60,6 +60,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -105,3 +106,22 @@ flutter:
   # see https://flutter.dev/to/font-from-package
 
 
+
+# App icons, generated from the brand mark (lib/core/widgets/brand_mark.dart).
+# Regenerate:  flutter test tool/render_brand_icons_test.dart
+#              dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: "assets/brand/icon.png"
+  android: true
+  min_sdk_android: 24
+  adaptive_icon_background: "#3B4A1C"
+  adaptive_icon_foreground: "assets/brand/icon_foreground.png"
+  adaptive_icon_foreground_inset: 0 # padding is already in the image
+  ios: true
+  remove_alpha_ios: true
+  background_color_ios: "#3B4A1C"
+  web:
+    generate: true
+    image_path: "assets/brand/icon.png"
+    background_color: "#F6F1E4"
+    theme_color: "#55692B"
