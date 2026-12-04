@@ -13,6 +13,8 @@ class _FakeProducts implements ProductRepository {
   @override
   Future<Result<List<Product>>> getProducts() async => const Ok(ProductLocalDataSource.products);
   @override
+  Stream<List<Product>> watchProducts() => Stream.value(ProductLocalDataSource.products);
+  @override
   Future<Result<Product>> getProduct(String id) async =>
       Ok(ProductLocalDataSource.products.firstWhere((p) => p.id == id));
 }
@@ -32,8 +34,8 @@ void main() {
     test('charges delivery below the free threshold', () {
       final items = [CartItem(product: evoo, quantity: 1)];
       expect(CartPricing.subtotal(items), 420);
-      expect(CartPricing.delivery(items), CartPricing.deliveryFee);
-      expect(CartPricing.total(items), 420 + CartPricing.deliveryFee);
+      expect(CartPricing.delivery(items), CartPricing.defaultDeliveryFee);
+      expect(CartPricing.total(items), 420 + CartPricing.defaultDeliveryFee);
     });
 
     test('delivery is free at or above the threshold', () {

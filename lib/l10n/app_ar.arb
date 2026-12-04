@@ -2,7 +2,6 @@
   "@@locale": "ar",
   "appName": "زيتون العريش",
   "tagline": "ذهب سائل من بساتين العريش",
-
   "navHome": "الرئيسية",
   "navShop": "المتجر",
   "navRecipes": "وصفات",
@@ -10,7 +9,6 @@
   "navAbout": "قصتنا",
   "navCart": "السلة",
   "navAccount": "حسابي",
-
   "heroTitle": "زيت زيتون معصور على البارد من قلب سيناء",
   "heroSubtitle": "يُقطف يدويًا في العريش، ويُعصر خلال ساعات، ويصل إلى باب بيتك.",
   "shopNow": "تسوق الآن",
@@ -28,7 +26,6 @@
   "badgeFreshSubtitle": "زيتون هذا الموسم",
   "badgeDelivery": "توصيل سريع",
   "badgeDeliverySubtitle": "لكل محافظات مصر",
-
   "searchHint": "ابحث عن زيت…",
   "all": "الكل",
   "addToCart": "أضف إلى السلة",
@@ -42,7 +39,6 @@
   "price": "{amount} ج.م",
   "volume": "{ml} مل",
   "noProducts": "لا توجد زيوت مطابقة لبحثك",
-
   "cartTitle": "سلة التسوق",
   "cartEmpty": "سلتك فارغة",
   "cartEmptySubtitle": "املأها بزجاجة من الذهب السائل.",
@@ -55,7 +51,6 @@
   "freeDeliveryHint": "أضف {amount} ج.م للحصول على توصيل مجاني",
   "freeDeliveryUnlocked": "حصلت على توصيل مجاني!",
   "itemsCount": "{count, plural, =0{لا منتجات} =1{منتج واحد} =2{منتجان} few{{count} منتجات} many{{count} منتجًا} other{{count} منتج}}",
-
   "checkoutTitle": "إتمام الطلب",
   "deliveryDetails": "بيانات التوصيل",
   "fullName": "الاسم بالكامل",
@@ -74,7 +69,6 @@
   "viewOrders": "عرض طلباتي",
   "fieldRequired": "هذا الحقل مطلوب",
   "invalidPhone": "أدخل رقم موبايل مصري صحيح",
-
   "signIn": "تسجيل الدخول",
   "signUp": "إنشاء حساب",
   "welcomeBack": "أهلًا بعودتك",
@@ -93,7 +87,6 @@
   "passwordsDontMatch": "كلمتا المرور غير متطابقتين",
   "hello": "مرحبًا، {name}",
   "guest": "زائر",
-
   "myOrders": "طلباتي",
   "noOrders": "لم تطلب شيئًا بعد",
   "orderNumber": "طلب #{id}",
@@ -102,7 +95,6 @@
   "statusShipped": "خرج للتوصيل",
   "statusDelivered": "تم التسليم",
   "statusCancelled": "ملغي",
-
   "settings": "الإعدادات",
   "language": "اللغة",
   "theme": "المظهر",
@@ -111,7 +103,6 @@
   "themeDark": "داكن",
   "english": "English",
   "arabic": "العربية",
-
   "recipesTitle": "وصفات",
   "recipesSubtitle": "أطباق بسيطة يتألق فيها زيت الزيتون الأصيل.",
   "ingredients": "المكونات",
@@ -124,15 +115,12 @@
   "madeWith": "محضّرة بـ",
   "areeshTip": "نصيحة العريش",
   "shopThisOil": "اطلب هذا الزيت",
-
   "benefitsTitle": "قيمة زيت الزيتون",
   "benefitsSubtitle": "تقليد يثق فيه أهل المتوسط منذ آلاف السنين، والعلم يؤكد ذلك.",
   "healthNote": "هذه المعلومات للتوعية فقط ولا تغني عن استشارة الطبيب.",
-
   "aboutTitle": "من نحن",
   "ourValues": "القيم التي نؤمن بها",
   "ourJourney": "من الشجرة إلى مائدتك",
-
   "errorGeneric": "حدث خطأ ما. حاول مرة أخرى.",
   "errorNetwork": "لا يوجد اتصال. تحقق من الإنترنت وحاول مجددًا.",
   "errorWrongCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
@@ -143,5 +131,20 @@
   "retry": "إعادة المحاولة",
   "close": "إغلاق",
   "footerRights": "© {year} زيتون العريش. صُنع بحب في العريش، سيناء.",
-  "back": "رجوع"
+  "back": "رجوع",
+  "discount": "الخصم",
+  "voucherLabel": "كود الخصم",
+  "voucherApply": "تطبيق",
+  "voucherRemove": "إزالة",
+  "voucherApplied": "تم تطبيق {code}",
+  "voucherNotFound": "هذا الكود غير موجود. تأكد من كتابته.",
+  "voucherExpired": "انتهت صلاحية هذا الكود.",
+  "voucherExhausted": "وصل هذا الكود للحد الأقصى من الاستخدام.",
+  "voucherUsed": "لقد استخدمت هذا الكود من قبل.",
+  "voucherMinOrder": "أضف المزيد للسلة: هذا الكود يتطلب مجموع {amount} ج.م على الأقل.",
+  "ordersPaused": "لا نستقبل طلبات جديدة حاليًا. نرجو المحاولة لاحقًا.",
+  "errorPermission": "ليس لديك صلاحية للقيام بذلك.",
+  "ownerDashboard": "لوحة تحكم المالك",
+  "ownerDashboardSubtitle": "المبيعات والطلبات والمنتجات والكوبونات",
+  "contactUs": "تواصل معنا"
 }

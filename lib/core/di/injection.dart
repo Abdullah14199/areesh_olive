@@ -3,6 +3,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/admin/data/firestore_admin_repository.dart';
+import '../../features/admin/domain/admin_domain.dart';
 import '../../features/auth/data/firebase_auth_repository.dart';
 import '../../features/auth/domain/auth_domain.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
@@ -22,6 +24,11 @@ import '../../features/recipes/data/recipe_repository_impl.dart';
 import '../../features/recipes/domain/recipe_domain.dart';
 import '../../features/recipes/presentation/bloc/recipes_bloc.dart';
 import '../../features/settings/presentation/cubit/settings_cubit.dart';
+import '../../features/store/data/firestore_store_settings_repository.dart';
+import '../../features/store/domain/store_settings.dart';
+import '../../features/store/presentation/store_settings_cubit.dart';
+import '../../features/vouchers/data/firestore_voucher_repository.dart';
+import '../../features/vouchers/domain/voucher.dart';
 
 final sl = GetIt.instance;
 
@@ -44,11 +51,16 @@ Future<void> configureDependencies({required bool firebaseReady}) async {
     )
     ..registerLazySingleton<CartRepository>(() => CartRepositoryImpl(sl()))
     ..registerLazySingleton<OrderRepository>(() => FirestoreOrderRepository(db))
+    ..registerLazySingleton<StoreSettingsRepository>(() => FirestoreStoreSettingsRepository(db))
+    ..registerLazySingleton<VoucherRepository>(() => FirestoreVoucherRepository(db))
+    ..registerLazySingleton<AdminRepository>(() => FirestoreAdminRepository(db, sl()))
 
     // ---------- Use cases ----------
     ..registerLazySingleton(() => GetProducts(sl()))
     ..registerLazySingleton(() => GetProduct(sl()))
+    ..registerLazySingleton(() => WatchProducts(sl()))
     ..registerLazySingleton(() => GetRecipes(sl()))
+    ..registerLazySingleton(() => WatchRecipes(sl()))
     ..registerLazySingleton(() => WatchAuthState(sl()))
     ..registerLazySingleton(() => SignIn(sl()))
     ..registerLazySingleton(() => SignUp(sl()))
@@ -60,6 +72,7 @@ Future<void> configureDependencies({required bool firebaseReady}) async {
 
     // ---------- Blocs ----------
     ..registerFactory(() => SettingsCubit(sl()))
+    ..registerFactory(() => StoreSettingsCubit(sl()))
     ..registerFactory(() => AuthBloc(
           watchAuthState: sl(),
           signIn: sl(),
@@ -67,9 +80,9 @@ Future<void> configureDependencies({required bool firebaseReady}) async {
           sendPasswordReset: sl(),
           signOut: sl(),
         ))
-    ..registerFactory(() => ProductsBloc(sl()))
-    ..registerFactory(() => RecipesBloc(sl()))
+    ..registerFactory(() => ProductsBloc(sl(), sl()))
+    ..registerFactory(() => RecipesBloc(sl(), sl()))
     ..registerFactory(() => CartBloc(sl(), sl()))
-    ..registerFactory(() => CheckoutBloc(sl(), sl()))
+    ..registerFactory(() => CheckoutBloc(sl(), sl(), sl()))
     ..registerFactory(() => OrdersBloc(sl()));
 }

@@ -149,7 +149,8 @@ class FreeDeliveryProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cart = context.watch<CartBloc>().state;
-    final progress = (cart.subtotal / CartPricing.freeDeliveryThreshold).clamp(0.0, 1.0);
+    if (!cart.rules.hasFreeDeliveryThreshold) return const SizedBox.shrink();
+    final progress = (cart.subtotal / cart.rules.freeDeliveryThreshold).clamp(0.0, 1.0);
     final unlocked = cart.remainingForFreeDelivery == 0;
     final t = Theme.of(context).textTheme;
     return Container(
@@ -201,11 +202,19 @@ class OrderSummaryCard extends StatelessWidget {
     required this.buttonLabel,
     required this.onPressed,
     this.loading = false,
+    this.discount = 0,
+    this.voucherCode,
+    this.voucherField,
   });
   final CartState cart;
   final String buttonLabel;
   final VoidCallback? onPressed;
   final bool loading;
+  final double discount;
+  final String? voucherCode;
+
+  /// Optional voucher input shown above the totals (checkout only).
+  final Widget? voucherField;
 
   @override
   Widget build(BuildContext context) {
@@ -231,10 +240,13 @@ class OrderSummaryCard extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (voucherField != null) ...[voucherField!, const SizedBox(height: 12)],
             row('${l.subtotal} (${l.itemsCount(cart.count)})', context.money(cart.subtotal)),
             row(l.deliveryFee, cart.delivery == 0 ? l.free : context.money(cart.delivery)),
+            if (discount > 0)
+              row('${l.discount}${voucherCode == null ? '' : ' ($voucherCode)'}', '− ${context.money(discount)}'),
             const Divider(height: 20),
-            row(l.total, context.money(cart.total), bold: true),
+            row(l.total, context.money((cart.total - discount).clamp(0, double.infinity)), bold: true),
             const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,

@@ -26,6 +26,18 @@ class ProductRepositoryImpl implements ProductRepository {
     return Ok(_cache!);
   }
 
+  /// Starter catalogue is used until the owner publishes products.
+  @override
+  Stream<List<Product>> watchProducts() {
+    final remote = _remote;
+    if (remote == null) return Stream.value(ProductLocalDataSource.products);
+    return remote
+        .watchAll()
+        .map((list) => list.isEmpty ? ProductLocalDataSource.products : list)
+        .handleError((Object e) => debugPrint('Products stream: $e'))
+        .map((list) => _cache = list);
+  }
+
   @override
   Future<Result<Product>> getProduct(String id) async {
     final all = await getProducts();

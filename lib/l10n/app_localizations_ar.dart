@@ -433,4 +433,53 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get back => 'رجوع';
+
+  @override
+  String get discount => 'الخصم';
+
+  @override
+  String get voucherLabel => 'كود الخصم';
+
+  @override
+  String get voucherApply => 'تطبيق';
+
+  @override
+  String get voucherRemove => 'إزالة';
+
+  @override
+  String voucherApplied(String code) {
+    return 'تم تطبيق $code';
+  }
+
+  @override
+  String get voucherNotFound => 'هذا الكود غير موجود. تأكد من كتابته.';
+
+  @override
+  String get voucherExpired => 'انتهت صلاحية هذا الكود.';
+
+  @override
+  String get voucherExhausted => 'وصل هذا الكود للحد الأقصى من الاستخدام.';
+
+  @override
+  String get voucherUsed => 'لقد استخدمت هذا الكود من قبل.';
+
+  @override
+  String voucherMinOrder(String amount) {
+    return 'أضف المزيد للسلة: هذا الكود يتطلب مجموع $amount ج.م على الأقل.';
+  }
+
+  @override
+  String get ordersPaused => 'لا نستقبل طلبات جديدة حاليًا. نرجو المحاولة لاحقًا.';
+
+  @override
+  String get errorPermission => 'ليس لديك صلاحية للقيام بذلك.';
+
+  @override
+  String get ownerDashboard => 'لوحة تحكم المالك';
+
+  @override
+  String get ownerDashboardSubtitle => 'المبيعات والطلبات والمنتجات والكوبونات';
+
+  @override
+  String get contactUs => 'تواصل معنا';
 }

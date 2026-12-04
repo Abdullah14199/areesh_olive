@@ -13,6 +13,7 @@ import '../products/presentation/bloc/products_bloc.dart';
 import '../products/presentation/widgets/product_card.dart';
 import '../recipes/presentation/bloc/recipes_bloc.dart';
 import '../recipes/presentation/widgets/recipe_card.dart';
+import '../store/presentation/store_settings_cubit.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -93,11 +94,11 @@ class _Hero extends StatelessWidget {
         ).reveal(),
         const SizedBox(height: 16),
         Text(
-          l.heroTitle,
+          _or(context.select((StoreSettingsCubit c) => c.state.heroTitle.of(context)), l.heroTitle),
           style: (compact ? t.headlineMedium : t.displaySmall)?.copyWith(color: Colors.white, height: 1.2),
         ).reveal(index: 1),
         const SizedBox(height: 12),
-        Text(l.heroSubtitle, style: t.titleMedium?.copyWith(color: Colors.white70, height: 1.5)).reveal(index: 2),
+        Text(_or(context.select((StoreSettingsCubit c) => c.state.heroSubtitle.of(context)), l.heroSubtitle), style: t.titleMedium?.copyWith(color: Colors.white70, height: 1.5)).reveal(index: 2),
         const SizedBox(height: 24),
         Wrap(spacing: 12, runSpacing: 12, children: [
           FilledButton.icon(
@@ -350,3 +351,6 @@ class _StoryTeaser extends StatelessWidget {
     ).reveal();
   }
 }
+
+/// Owner text from the dashboard, or the built-in fallback when empty.
+String _or(String custom, String fallback) => custom.trim().isEmpty ? fallback : custom;

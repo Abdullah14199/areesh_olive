@@ -1,10 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart' hide Order;
 
 import '../../../core/error/failures.dart';
-import '../../../core/localization/localized_text.dart';
 import '../../auth/domain/auth_domain.dart';
 import '../../cart/domain/cart_domain.dart';
+import '../../vouchers/domain/voucher.dart';
 import '../domain/order_domain.dart';
+import 'order_mapper.dart';
 
 class FirestoreOrderRepository implements OrderRepository {
   FirestoreOrderRepository(this._db);
@@ -18,47 +19,75 @@ class FirestoreOrderRepository implements OrderRepository {
     required List<CartItem> items,
     required ShippingAddress shipping,
     required String localeCode,
+    PricingRules rules = const PricingRules(),
+    Voucher? voucher,
   }) {
     final db = _db;
     if (db == null) return Future.value(const Err(_notConfigured));
     return guard(() async {
       final orderRef = db.collection('orders').doc();
       final lines = items.map(OrderLine.fromCart).toList();
-      final shippingJson = _shippingToJson(shipping);
+      final shippingJson = OrderMapper.shippingToJson(shipping);
+      final subtotal = CartPricing.subtotal(items);
+      final delivery = CartPricing.delivery(items, rules);
+      final discount = voucher?.discountFor(subtotal: subtotal, delivery: delivery) ?? 0;
+
       final batch = db.batch()
         ..set(orderRef, {
           'userId': user.uid,
           'userEmail': user.email,
-          'lines': lines
-              .map((l) => {
-                    'productId': l.productId,
-                    'name': l.name.toJson(),
-                    'unitPrice': l.unitPrice,
-                    'quantity': l.quantity,
-                    'volumeMl': l.volumeMl,
-                    'lineTotal': l.lineTotal,
-                  })
-              .toList(),
+          'lines': lines.map(OrderMapper.lineToJson).toList(),
           'itemCount': lines.fold<int>(0, (s, l) => s + l.quantity),
-          'subtotal': CartPricing.subtotal(items),
-          'deliveryFee': CartPricing.delivery(items),
-          'total': CartPricing.total(items),
+          'subtotal': subtotal,
+          'deliveryFee': delivery,
+          'discount': discount,
+          if (voucher != null) 'voucherCode': voucher.code,
+          'total': CartPricing.total(items, rules, discount),
           'currency': 'EGP',
           'paymentMethod': 'cod',
           'status': 'pending',
+          'statusHistory': [
+            {'status': 'pending', 'at': Timestamp.now()},
+          ],
           'shipping': shippingJson,
           'locale': localeCode,
           'createdAt': FieldValue.serverTimestamp(),
         })
         ..set(
           db.collection('users').doc(user.uid),
-          {'shipping': shippingJson, 'phone': shipping.phone},
+          {
+            'shipping': shippingJson,
+            'phone': shipping.phone,
+            'name': shipping.fullName,
+            'email': user.email,
+          },
           SetOptions(merge: true),
         );
+
+      if (voucher != null) {
+        final voucherRef = db.collection('vouchers').doc(voucher.code);
+        // Once-per-customer codes are keyed by the customer so a second use
+        // is rejected by the security rules; others are keyed by order.
+        final redemptionId = voucher.oncePerCustomer ? user.uid : orderRef.id;
+        batch
+          ..update(voucherRef, {'usedCount': FieldValue.increment(1)})
+          ..set(voucherRef.collection('redemptions').doc(redemptionId), {
+            'userId': user.uid,
+            'orderId': orderRef.id,
+            'email': user.email,
+            'name': shipping.fullName,
+            'discount': discount,
+            'at': FieldValue.serverTimestamp(),
+          });
+      }
+
       await batch.commit();
       return orderRef.id;
     }, map: (e) {
       if (e is FirebaseException && e.code == 'unavailable') return Failure.network;
+      if (e is FirebaseException && e.code == 'permission-denied' && voucher != null) {
+        return const Failure('voucher-used');
+      }
       return Failure('unknown', e.toString());
     });
   }
@@ -72,7 +101,7 @@ class FirestoreOrderRepository implements OrderRepository {
         .collection('orders')
         .where('userId', isEqualTo: userId)
         .snapshots()
-        .map((s) => s.docs.map((d) => _orderFromJson(d.id, d.data())).toList()
+        .map((s) => s.docs.map((d) => OrderMapper.fromJson(d.id, d.data())).toList()
           ..sort((a, b) => b.createdAt.compareTo(a.createdAt)));
   }
 
@@ -83,53 +112,9 @@ class FirestoreOrderRepository implements OrderRepository {
     try {
       final doc = await db.collection('users').doc(userId).get();
       final s = doc.data()?['shipping'];
-      return s is Map<String, dynamic> ? _shippingFromJson(s) : null;
+      return s is Map<String, dynamic> ? OrderMapper.shippingFromJson(s) : null;
     } catch (_) {
       return null;
     }
   }
-
-  // ---------- mapping ----------
-  static Map<String, dynamic> _shippingToJson(ShippingAddress s) => {
-        'fullName': s.fullName,
-        'phone': s.phone,
-        'city': s.city,
-        'address': s.address,
-        'notes': s.notes,
-      };
-
-  static ShippingAddress _shippingFromJson(Map<String, dynamic> j) => ShippingAddress(
-        fullName: (j['fullName'] ?? '') as String,
-        phone: (j['phone'] ?? '') as String,
-        city: (j['city'] ?? '') as String,
-        address: (j['address'] ?? '') as String,
-        notes: (j['notes'] ?? '') as String,
-      );
-
-  static Order _orderFromJson(String id, Map<String, dynamic> j) => Order(
-        id: id,
-        userId: j['userId'] as String,
-        lines: (j['lines'] as List? ?? const [])
-            .cast<Map<String, dynamic>>()
-            .map((l) => OrderLine(
-                  productId: l['productId'] as String,
-                  name: LocalizedText.fromJson(l['name']),
-                  unitPrice: (l['unitPrice'] as num).toDouble(),
-                  quantity: (l['quantity'] as num).toInt(),
-                  volumeMl: (l['volumeMl'] as num? ?? 0).toInt(),
-                ))
-            .toList(),
-        subtotal: (j['subtotal'] as num? ?? 0).toDouble(),
-        deliveryFee: (j['deliveryFee'] as num? ?? 0).toDouble(),
-        total: (j['total'] as num? ?? 0).toDouble(),
-        status: OrderStatus.values.firstWhere(
-          (s) => s.name == j['status'],
-          orElse: () => OrderStatus.pending,
-        ),
-        shipping: _shippingFromJson(
-          (j['shipping'] as Map?)?.cast<String, dynamic>() ?? const {},
-        ),
-        // createdAt is null in the local snapshot until the server confirms.
-        createdAt: (j['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
-      );
 }

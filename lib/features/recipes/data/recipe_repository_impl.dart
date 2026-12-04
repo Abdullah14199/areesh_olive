@@ -26,6 +26,22 @@ class RecipeRepositoryImpl implements RecipeRepository {
     return Ok(_cache!);
   }
 
+  @override
+  Stream<List<Recipe>> watchRecipes() {
+    final db = _db;
+    if (db == null) return Stream.value(RecipeLocalDataSource.recipes);
+    return db
+        .collection('recipes')
+        .snapshots()
+        .map((s) {
+          final list = s.docs.map((d) => fromJson(d.id, d.data())).toList()
+            ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+          return list.isEmpty ? RecipeLocalDataSource.recipes : list;
+        })
+        .handleError((Object e) => debugPrint('Recipes stream: $e'))
+        .map((list) => _cache = list);
+  }
+
   static Recipe fromJson(String id, Map<String, dynamic> j) => Recipe(
         id: id,
         title: LocalizedText.fromJson(j['title']),

@@ -89,7 +89,7 @@ class ProductsState extends Equatable {
 
 // ---------- Bloc ----------
 class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
-  ProductsBloc(this._getProducts) : super(const ProductsState()) {
+  ProductsBloc(this._getProducts, [this._watchProducts]) : super(const ProductsState()) {
     on<ProductsRequested>(_onRequested);
     on<ProductsQueryChanged>((e, emit) => emit(state.copyWith(query: e.query)));
     on<ProductsCategorySelected>(
@@ -98,6 +98,7 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
   }
 
   final GetProducts _getProducts;
+  final WatchProducts? _watchProducts;
 
   Future<void> _onRequested(ProductsRequested e, Emitter<ProductsState> emit) async {
     emit(state.copyWith(status: LoadStatus.loading));
@@ -106,5 +107,14 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
       ok: (list) => emit(state.copyWith(status: LoadStatus.success, products: list)),
       err: (f) => emit(state.copyWith(status: LoadStatus.failure, failure: f)),
     );
+    // Then follow live changes made from the owner dashboard.
+    final watch = _watchProducts;
+    if (watch != null) {
+      await emit.forEach<List<Product>>(
+        watch(),
+        onData: (list) => state.copyWith(status: LoadStatus.success, products: list),
+        onError: (_, __) => state,
+      );
+    }
   }
 }

@@ -13,3 +13,9 @@ class GetProduct {
   final ProductRepository _repo;
   Future<Result<Product>> call(String id) => _repo.getProduct(id);
 }
+
+class WatchProducts {
+  const WatchProducts(this._repo);
+  final ProductRepository _repo;
+  Stream<List<Product>> call() => _repo.watchProducts();
+}

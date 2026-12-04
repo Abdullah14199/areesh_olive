@@ -67,6 +67,19 @@ class AccountPage extends StatelessWidget {
                           child: OutlinedButton(onPressed: () => context.push('/register'), child: Text(l.signUp))),
                     ])),
                   const SizedBox(height: 8),
+                  if (user?.isAdmin ?? false) ...[
+                    r(Card(
+                      color: AppColors.gold.withValues(alpha: .18),
+                      child: ListTile(
+                        leading: const Icon(Icons.space_dashboard_rounded, color: AppColors.oliveDark),
+                        title: Text(l.ownerDashboard, style: const TextStyle(fontWeight: FontWeight.w800)),
+                        subtitle: Text(l.ownerDashboardSubtitle),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => context.go('/admin'),
+                      ),
+                    )),
+                    const SizedBox(height: 8),
+                  ],
                   r(_Group(children: [
                     if (user != null)
                       _Tile(icon: Icons.receipt_long_rounded, title: l.myOrders, onTap: () => context.go('/account/orders')),

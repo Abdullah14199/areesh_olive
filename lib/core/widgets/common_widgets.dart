@@ -35,7 +35,20 @@ extension L10nX on BuildContext {
         'weak-password' => l10n.errorWeakPassword,
         'too-many-requests' => l10n.errorTooManyRequests,
         'firebase-not-configured' => l10n.errorFirebaseNotConfigured,
+        'permission-denied' => l10n.errorPermission,
+        'voucher-used' || 'voucher-not-found' || 'voucher-inactive' || 'voucher-expired' ||
+        'voucher-exhausted' || 'voucher-min-order' =>
+          voucherFailureText(f!),
         _ => l10n.errorGeneric,
+      };
+
+  String voucherFailureText(Failure f) => switch (f.code) {
+        'voucher-not-found' => l10n.voucherNotFound,
+        'voucher-inactive' || 'voucher-expired' => l10n.voucherExpired,
+        'voucher-exhausted' => l10n.voucherExhausted,
+        'voucher-used' => l10n.voucherUsed,
+        'voucher-min-order' => l10n.voucherMinOrder(amount(double.tryParse(f.details ?? '') ?? 0)),
+        _ => failureText(f),
       };
 
   void showSnack(String message, {IconData icon = Icons.check_circle_rounded}) {

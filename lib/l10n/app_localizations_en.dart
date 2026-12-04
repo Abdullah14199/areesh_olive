@@ -430,4 +430,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get back => 'Back';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String get voucherLabel => 'Voucher code';
+
+  @override
+  String get voucherApply => 'Apply';
+
+  @override
+  String get voucherRemove => 'Remove';
+
+  @override
+  String voucherApplied(String code) {
+    return '$code applied';
+  }
+
+  @override
+  String get voucherNotFound => 'This code doesn\'t exist. Check the spelling.';
+
+  @override
+  String get voucherExpired => 'This code has expired.';
+
+  @override
+  String get voucherExhausted => 'This code has reached its usage limit.';
+
+  @override
+  String get voucherUsed => 'You\'ve already used this code.';
+
+  @override
+  String voucherMinOrder(String amount) {
+    return 'Add more to your cart: this code needs a subtotal of $amount EGP.';
+  }
+
+  @override
+  String get ordersPaused => 'We\'re not taking new orders right now. Please check back soon.';
+
+  @override
+  String get errorPermission => 'You don\'t have permission to do that.';
+
+  @override
+  String get ownerDashboard => 'Owner dashboard';
+
+  @override
+  String get ownerDashboardSubtitle => 'Sales, orders, products and vouchers';
+
+  @override
+  String get contactUs => 'Contact us';
 }

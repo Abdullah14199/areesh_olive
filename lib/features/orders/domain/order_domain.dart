@@ -4,6 +4,7 @@ import '../../../core/error/failures.dart';
 import '../../../core/localization/localized_text.dart';
 import '../../auth/domain/auth_domain.dart';
 import '../../cart/domain/cart_domain.dart';
+import '../../vouchers/domain/voucher.dart';
 
 enum OrderStatus { pending, confirmed, shipped, delivered, cancelled }
 
@@ -69,6 +70,10 @@ class Order extends Equatable {
     required this.shipping,
     required this.createdAt,
     this.paymentMethod = PaymentMethod.cod,
+    this.discount = 0,
+    this.voucherCode,
+    this.userEmail = '',
+    this.statusHistory = const [],
   });
 
   final String id;
@@ -81,6 +86,32 @@ class Order extends Equatable {
   final PaymentMethod paymentMethod;
   final ShippingAddress shipping;
   final DateTime createdAt;
+  final double discount;
+  final String? voucherCode;
+  final String userEmail;
+
+  /// Every status change with its time, oldest first.
+  final List<OrderStatusChange> statusHistory;
+
+  /// Counts towards revenue (everything except cancelled orders).
+  bool get countsAsSale => status != OrderStatus.cancelled;
+
+  Order copyWith({OrderStatus? status}) => Order(
+        id: id,
+        userId: userId,
+        lines: lines,
+        subtotal: subtotal,
+        deliveryFee: deliveryFee,
+        total: total,
+        status: status ?? this.status,
+        shipping: shipping,
+        createdAt: createdAt,
+        paymentMethod: paymentMethod,
+        discount: discount,
+        voucherCode: voucherCode,
+        userEmail: userEmail,
+        statusHistory: statusHistory,
+      );
 
   /// Short human-friendly reference, e.g. "A1B2C3".
   String get reference => shortRef(id);
@@ -90,7 +121,15 @@ class Order extends Equatable {
   int get itemCount => lines.fold(0, (s, l) => s + l.quantity);
 
   @override
-  List<Object?> get props => [id, status, total, lines];
+  List<Object?> get props => [id, status, total, lines, statusHistory];
+}
+
+class OrderStatusChange extends Equatable {
+  const OrderStatusChange(this.status, this.at);
+  final OrderStatus status;
+  final DateTime at;
+  @override
+  List<Object?> get props => [status, at];
 }
 
 // ---------- Repository contract ----------
@@ -100,6 +139,8 @@ abstract interface class OrderRepository {
     required List<CartItem> items,
     required ShippingAddress shipping,
     required String localeCode,
+    PricingRules rules = const PricingRules(),
+    Voucher? voucher,
   });
   Stream<List<Order>> watchOrders(String userId);
   Future<ShippingAddress?> lastShippingAddress(String userId);
@@ -115,6 +156,8 @@ class PlaceCodOrder {
     required List<CartItem> items,
     required ShippingAddress shipping,
     required String localeCode,
+    PricingRules rules = const PricingRules(),
+    Voucher? voucher,
   }) async {
     if (items.isEmpty) return const Err(Failure('empty-cart'));
     return _repo.placeOrder(
@@ -122,6 +165,8 @@ class PlaceCodOrder {
       items: items,
       shipping: shipping,
       localeCode: localeCode,
+      rules: rules,
+      voucher: voucher,
     );
   }
 }

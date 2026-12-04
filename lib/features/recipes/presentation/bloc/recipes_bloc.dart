@@ -27,7 +27,7 @@ class RecipesState extends Equatable {
 }
 
 class RecipesBloc extends Bloc<RecipesEvent, RecipesState> {
-  RecipesBloc(this._getRecipes) : super(const RecipesState()) {
+  RecipesBloc(this._getRecipes, [this._watchRecipes]) : super(const RecipesState()) {
     on<RecipesRequested>((e, emit) async {
       emit(RecipesState(status: LoadStatus.loading, recipes: state.recipes));
       final r = await _getRecipes();
@@ -35,8 +35,17 @@ class RecipesBloc extends Bloc<RecipesEvent, RecipesState> {
         ok: (list) => emit(RecipesState(status: LoadStatus.success, recipes: list)),
         err: (_) => emit(RecipesState(status: LoadStatus.failure, recipes: state.recipes)),
       );
+      final watch = _watchRecipes;
+      if (watch != null) {
+        await emit.forEach<List<Recipe>>(
+          watch(),
+          onData: (list) => RecipesState(status: LoadStatus.success, recipes: list),
+          onError: (_, __) => state,
+        );
+      }
     });
   }
 
   final GetRecipes _getRecipes;
+  final WatchRecipes? _watchRecipes;
 }

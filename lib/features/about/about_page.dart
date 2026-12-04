@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -6,6 +8,7 @@ import '../../core/utils/responsive.dart';
 import '../../core/widgets/common_widgets.dart';
 import '../content/content_data.dart';
 import '../content/content_widgets.dart';
+import '../store/presentation/store_settings_cubit.dart';
 
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
@@ -54,6 +57,7 @@ class AboutPage extends StatelessWidget {
                     FilledButton(onPressed: () => context.go('/shop'), child: Text(l.shopNow)),
                     OutlinedButton(onPressed: () => context.go('/recipes'), child: Text(l.navRecipes)),
                   ]),
+                  const _Contact(),
                 ]),
               ).reveal(),
               if (context.useTopNav) const AppFooter() else const SizedBox(height: 32),
@@ -61,6 +65,41 @@ class AboutPage extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Phone / WhatsApp / social handles set by the owner in the dashboard.
+class _Contact extends StatelessWidget {
+  const _Contact();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.watch<StoreSettingsCubit>().state;
+    final items = [
+      if (s.contactPhone.isNotEmpty) (Icons.phone_rounded, s.contactPhone),
+      if (s.whatsapp.isNotEmpty) (Icons.chat_rounded, s.whatsapp),
+      if (s.instagram.isNotEmpty) (Icons.camera_alt_rounded, s.instagram),
+      if (s.facebook.isNotEmpty) (Icons.facebook_rounded, s.facebook),
+    ];
+    if (items.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: Column(children: [
+        Text(context.l10n.contactUs, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+        const SizedBox(height: 10),
+        Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
+          for (final (icon, text) in items)
+            ActionChip(
+              avatar: Icon(icon, size: 18),
+              label: Text(text, textDirection: TextDirection.ltr),
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: text));
+                context.showSnack(text, icon: Icons.copy_rounded);
+              },
+            ),
+        ]),
+      ]),
     );
   }
 }

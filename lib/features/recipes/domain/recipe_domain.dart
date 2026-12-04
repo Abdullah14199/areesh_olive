@@ -48,10 +48,19 @@ class Recipe extends Equatable {
 
 abstract interface class RecipeRepository {
   Future<Result<List<Recipe>>> getRecipes();
+
+  /// Live recipes: updates whenever the owner edits them.
+  Stream<List<Recipe>> watchRecipes();
 }
 
 class GetRecipes {
   const GetRecipes(this._repo);
   final RecipeRepository _repo;
   Future<Result<List<Recipe>>> call() => _repo.getRecipes();
+}
+
+class WatchRecipes {
+  const WatchRecipes(this._repo);
+  final RecipeRepository _repo;
+  Stream<List<Recipe>> call() => _repo.watchRecipes();
 }

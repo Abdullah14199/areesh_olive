@@ -12,9 +12,25 @@ class FirebaseAuthRepository implements AuthRepository {
   final FirebaseAuth _auth;
   final FirebaseFirestore _db;
 
-  static AppUser? _map(User? u) => u == null
+  static AppUser? _map(User? u, {bool isAdmin = false}) => u == null
       ? null
-      : AppUser(uid: u.uid, email: u.email ?? '', displayName: u.displayName);
+      : AppUser(uid: u.uid, email: u.email ?? '', displayName: u.displayName, isAdmin: isAdmin);
+
+  /// Admin if the account has an `admin` custom claim or an `admins/{uid}`
+  /// document (create it from the Firebase console to grant access).
+  Future<bool> _isAdmin(User u) async {
+    try {
+      final token = await u.getIdTokenResult();
+      if (token.claims?['admin'] == true) return true;
+      final doc = await _db.collection('admins').doc(u.uid).get();
+      return doc.exists;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<AppUser?> _mapWithRole(User? u) async =>
+      u == null ? null : _map(u, isAdmin: await _isAdmin(u));
 
   static Failure _mapError(Object e) {
     if (e is FirebaseAuthException) {
@@ -35,7 +51,7 @@ class FirebaseAuthRepository implements AuthRepository {
   }
 
   @override
-  Stream<AppUser?> get userChanges => _auth.userChanges().map(_map);
+  Stream<AppUser?> get userChanges => _auth.userChanges().asyncMap(_mapWithRole);
 
   @override
   AppUser? get currentUser => _map(_auth.currentUser);
@@ -44,7 +60,7 @@ class FirebaseAuthRepository implements AuthRepository {
   Future<Result<AppUser>> signIn({required String email, required String password}) =>
       guard(() async {
         final cred = await _auth.signInWithEmailAndPassword(email: email, password: password);
-        return _map(cred.user)!;
+        return (await _mapWithRole(cred.user))!;
       }, map: _mapError);
 
   @override

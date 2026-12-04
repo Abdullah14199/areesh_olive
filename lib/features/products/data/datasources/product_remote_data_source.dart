@@ -16,6 +16,10 @@ class ProductRemoteDataSource {
     return list;
   }
 
+  Stream<List<Product>> watchAll() => _col.snapshots().map((snap) =>
+      snap.docs.map((d) => ProductModel.fromJson(d.id, d.data())).toList()
+        ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder)));
+
   Future<Product?> fetchOne(String id) async {
     final doc = await _col.doc(id).get();
     final data = doc.data();

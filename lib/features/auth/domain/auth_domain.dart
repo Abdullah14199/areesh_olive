@@ -4,11 +4,14 @@ import '../../../core/error/failures.dart';
 
 // ---------- Entity ----------
 class AppUser extends Equatable {
-  const AppUser({required this.uid, required this.email, this.displayName});
+  const AppUser({required this.uid, required this.email, this.displayName, this.isAdmin = false});
 
   final String uid;
   final String email;
   final String? displayName;
+
+  /// Store owner / staff: can open the dashboard (`admins/{uid}` or claim).
+  final bool isAdmin;
 
   String get firstName {
     final name = displayName?.trim();
@@ -17,7 +20,7 @@ class AppUser extends Equatable {
   }
 
   @override
-  List<Object?> get props => [uid, email, displayName];
+  List<Object?> get props => [uid, email, displayName, isAdmin];
 }
 
 // ---------- Repository contract ----------

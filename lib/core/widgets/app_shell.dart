@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/store/presentation/announcement_bar.dart';
+import '../../features/store/presentation/store_settings_cubit.dart';
 import '../router/app_router.dart';
 import '../utils/responsive.dart';
 import 'common_widgets.dart';
@@ -28,6 +31,7 @@ class AppShell extends StatelessWidget {
       return Scaffold(
         body: Column(
           children: [
+            const _Announcement(),
             _TopNavBar(
               items: items,
               current: shell.currentIndex,
@@ -45,7 +49,7 @@ class AppShell extends StatelessWidget {
     const tabs = [Branch.home, Branch.shop, Branch.recipes, Branch.benefits, Branch.account];
     final selected = tabs.indexOf(shell.currentIndex);
     return Scaffold(
-      body: shell,
+      body: _WithAnnouncement(child: shell),
       bottomNavigationBar: NavigationBar(
         selectedIndex: selected < 0 ? 0 : selected,
         onDestinationSelected: (i) => _go(tabs[i]),
@@ -187,5 +191,41 @@ class _NavLinkState extends State<_NavLink> {
         ),
       ),
     );
+  }
+}
+
+/// Owner's announcement (store settings), shown above every store page.
+class _Announcement extends StatelessWidget {
+  const _Announcement();
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<StoreSettingsCubit>().state;
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 300),
+      child: settings.showAnnouncement
+          ? AnnouncementBar(text: settings.announcement.of(context))
+          : const SizedBox(width: double.infinity),
+    );
+  }
+}
+
+/// Phones: the bar sits under the status bar, and pages below it no longer
+/// need their own top inset.
+class _WithAnnouncement extends StatelessWidget {
+  const _WithAnnouncement({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final show = context.select((StoreSettingsCubit c) => c.state.showAnnouncement);
+    if (!show) return child;
+    return Column(children: [
+      ColoredBox(
+        color: Theme.of(context).colorScheme.surface,
+        child: const SafeArea(bottom: false, child: _Announcement()),
+      ),
+      Expanded(child: MediaQuery.removePadding(context: context, removeTop: true, child: child)),
+    ]);
   }
 }

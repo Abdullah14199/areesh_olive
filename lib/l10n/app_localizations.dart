@@ -886,6 +886,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back'**
   String get back;
+
+  /// No description provided for @discount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discount;
+
+  /// No description provided for @voucherLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Voucher code'**
+  String get voucherLabel;
+
+  /// No description provided for @voucherApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get voucherApply;
+
+  /// No description provided for @voucherRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get voucherRemove;
+
+  /// No description provided for @voucherApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} applied'**
+  String voucherApplied(String code);
+
+  /// No description provided for @voucherNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This code doesn\'t exist. Check the spelling.'**
+  String get voucherNotFound;
+
+  /// No description provided for @voucherExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired.'**
+  String get voucherExpired;
+
+  /// No description provided for @voucherExhausted.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has reached its usage limit.'**
+  String get voucherExhausted;
+
+  /// No description provided for @voucherUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve already used this code.'**
+  String get voucherUsed;
+
+  /// No description provided for @voucherMinOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add more to your cart: this code needs a subtotal of {amount} EGP.'**
+  String voucherMinOrder(String amount);
+
+  /// No description provided for @ordersPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re not taking new orders right now. Please check back soon.'**
+  String get ordersPaused;
+
+  /// No description provided for @errorPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to do that.'**
+  String get errorPermission;
+
+  /// No description provided for @ownerDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner dashboard'**
+  String get ownerDashboard;
+
+  /// No description provided for @ownerDashboardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales, orders, products and vouchers'**
+  String get ownerDashboardSubtitle;
+
+  /// No description provided for @contactUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us'**
+  String get contactUs;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

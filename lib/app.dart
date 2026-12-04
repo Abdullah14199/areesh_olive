@@ -7,10 +7,13 @@ import 'core/di/injection.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
+import 'features/cart/domain/cart_domain.dart';
 import 'features/cart/presentation/bloc/cart_bloc.dart';
 import 'features/products/presentation/bloc/products_bloc.dart';
 import 'features/recipes/presentation/bloc/recipes_bloc.dart';
 import 'features/settings/presentation/cubit/settings_cubit.dart';
+import 'features/store/domain/store_settings.dart';
+import 'features/store/presentation/store_settings_cubit.dart';
 import 'l10n/app_localizations.dart';
 
 class AreeshApp extends StatelessWidget {
@@ -21,12 +24,28 @@ class AreeshApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => sl<SettingsCubit>()),
+        BlocProvider(create: (_) => sl<StoreSettingsCubit>()),
         BlocProvider(create: (_) => sl<AuthBloc>()..add(const AuthSubscriptionRequested())),
         BlocProvider(create: (_) => sl<ProductsBloc>()..add(const ProductsRequested())),
         BlocProvider(create: (_) => sl<RecipesBloc>()..add(const RecipesRequested())),
         BlocProvider(create: (_) => sl<CartBloc>()..add(const CartStarted())),
       ],
-      child: const _AppView(),
+      // Keep the cart in sync with the owner's live pricing and catalogue.
+      child: MultiBlocListener(
+        listeners: [
+          BlocListener<StoreSettingsCubit, StoreSettings>(
+            listener: (context, s) => context.read<CartBloc>().add(CartPricingChanged(PricingRules(
+                  deliveryFee: s.deliveryFee,
+                  freeDeliveryThreshold: s.freeDeliveryThreshold,
+                ))),
+          ),
+          BlocListener<ProductsBloc, ProductsState>(
+            listenWhen: (a, b) => a.products != b.products && b.products.isNotEmpty,
+            listener: (context, s) => context.read<CartBloc>().add(CartCatalogueChanged(s.products)),
+          ),
+        ],
+        child: const _AppView(),
+      ),
     );
   }
 }
